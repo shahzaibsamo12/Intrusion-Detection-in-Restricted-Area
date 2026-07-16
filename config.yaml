@@ -1,0 +1,35 @@
+# Anti-Intrusion System Configuration
+
+camera:
+  source: 0                    # 0 = default webcam, or path to video file / RTSP URL
+  width: 1280
+  height: 720
+  fps: 30
+
+detection:
+  model: yolov8n.pt            # YOLO model (n=nano, s=small, m=medium)
+  confidence: 0.5              # Minimum detection confidence
+  target_classes: [0]          # COCO class 0 = person
+  motion_threshold: 25         # Background subtraction sensitivity (lower = more sensitive)
+  min_motion_area: 1500        # Minimum contour area to trigger ML inference
+  cooldown_seconds: 10         # Seconds between repeated alerts for same event
+
+zones:
+  enabled: false
+  # Normalized coordinates (0.0-1.0) defining protected regions
+  # Example: bottom half of frame
+  regions:
+    - name: entrance
+      points: [[0.0, 0.5], [1.0, 0.5], [1.0, 1.0], [0.0, 1.0]]
+
+alerts:
+  sound: true
+  save_snapshots: true
+  snapshot_dir: alerts
+  log_file: logs/intrusion.log
+  webhook_url: ""              # Optional: POST JSON alert to this URL
+
+display:
+  show_feed: true
+  draw_boxes: true
+  draw_zones: true
